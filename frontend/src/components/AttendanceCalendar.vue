@@ -28,7 +28,7 @@
 				>
 					{{ day }}
 				</div>
-				<div v-for="_ in firstOfMonth.get('d')" />
+				<div v-for="_ in leadingBlankDays" />
 				<div v-for="index in firstOfMonth.endOf('M').get('D')">
 					<div
 						class="h-8 w-8 flex rounded-full mx-auto"
@@ -107,7 +107,7 @@ const getEventOnDate = (date) => {
 
 const getFirstLetter = (s) => Array.from(s.trim())[0] // Unicode
 
-const DAYS = [
+const WEEKDAYS = [
 	getFirstLetter(__("Sunday")),
 	getFirstLetter(__("Monday")),
 	getFirstLetter(__("Tuesday")),
@@ -116,6 +116,10 @@ const DAYS = [
 	getFirstLetter(__("Friday")),
 	getFirstLetter(__("Saturday")),
 ]
+
+const startOfWeek = window.frappe?.boot?.start_of_week_index ?? 0
+const DAYS = [...WEEKDAYS.slice(startOfWeek), ...WEEKDAYS.slice(0, startOfWeek)]
+const leadingBlankDays = computed(() => (firstOfMonth.value.day() - startOfWeek + 7) % 7)
 
 //resources
 const calendarEvents = createResource({

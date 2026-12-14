@@ -1,5 +1,6 @@
 import frappe
 from frappe.boot import load_translations
+from frappe.utils.data import get_start_of_week_index
 from frappe.utils.jinja_globals import is_rtl
 
 no_cache = 1
@@ -29,6 +30,7 @@ def get_boot():
 			"socketio_port": frappe.conf.get("socketio_port") or 9000,
 			"push_relay_server_url": frappe.conf.get("push_relay_server_url") or "",
 			"default_route": get_default_route(),
+			"start_of_week_index": get_start_of_week_index(),
 		}
 	)
 
